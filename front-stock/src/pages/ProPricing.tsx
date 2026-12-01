@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { Crown, Check, ArrowLeft, Shield, Zap, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { ativarPlanoPro, criarCheckoutPro, getPerfilAtual } from '../service/Api';
+import {  criarCheckoutPro, getPerfilAtual } from '../service/Api';
 
 export default function ProPricing() {
   const navigate = useNavigate();
