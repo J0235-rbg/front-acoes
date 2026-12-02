@@ -24,7 +24,8 @@ import {
   ArrowLeft,
   UserIcon,
   LogOut,
-  Star
+  Star,
+  AlertTriangle
 } from 'lucide-react';
 import {
   Radar,
@@ -61,6 +62,7 @@ export default function Dashboard() {
   
   const ADMIN_EMAIL = 'admin@gmail.com'; // Coloque o seu e-mail cadastrado
   const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  const [dataExpiracaoPro, setDataExpiracaoPro] = useState<string | null>(null);
   // Valida a sessão com o backend ao abrir o terminal
   useEffect(() => {
     const token = localStorage.getItem('@alphascreen:token');
@@ -69,6 +71,7 @@ export default function Dashboard() {
     getPerfilAtual()
       .then((perfil) => {
         setIsPro(perfil.isPro);
+        setDataExpiracaoPro(perfil.dataExpiracaoPlano || null);
         setUser({ nome: perfil.nome, email: perfil.email });
         localStorage.setItem('@alphascreen:isPro', String(perfil.isPro));
       })
@@ -76,6 +79,15 @@ export default function Dashboard() {
         handleLogout(false);
       });
   }, []);
+
+  const diasRestantesPro = useMemo(() => {
+    if(!isPro || !dataExpiracaoPro)return null;
+    const agora = new Date().getTime();
+    const expiracao = new Date(dataExpiracaoPro).getTime();
+    const diffMs = expiracao - agora;
+    if(diffMs <= 0) return 0;
+    return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  }, [isPro, dataExpiracaoPro]);
 
   const handleLogout = (redirect = true) => {
     localStorage.removeItem('@alphascreen:token');
@@ -371,6 +383,25 @@ export default function Dashboard() {
           <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-semibold flex items-center justify-between animate-fade-in">
             <span>🎉 Pagamento confirmado! Seu acesso Pro às estratégias de Graham, Bazin e Greenblatt já está liberado.</span>
           </div>
+        )}
+
+        {isPro && diasRestantesPro !== null && diasRestantesPro <= 7 && (
+          <div className='p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+            <div className='flex items-center gap-2.5'>
+              <AlertTriangle className='w-5 h-5 text-amber-400 shirink-0' />
+              <span>
+                {diasRestantesPro === 0
+                  ? 'Seu acesso Pro expira hoje! Renove agora para continuar aproveitando todas as funcionalidades.'
+                  : `Seu acesso Pro expira em ${diasRestantesPro} ${diasRestantesPro === 1 ? 'dia' : 'dias'}. Renove antecipadamente e os +30 dias serão adicionados ao seu plano atual.`}
+              </span>
+              </div>
+              <button
+                onClick={() => navigate('/pro')}
+                className='px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shirink-0 self-start sm:self-auto'
+                >
+                  Renovar Agora
+                </button>
+              </div>
         )}
 
         {/* Live KPIs */}
