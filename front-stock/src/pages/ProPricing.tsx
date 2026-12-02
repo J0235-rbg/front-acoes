@@ -1,4 +1,4 @@
-import  { useState } from 'react';
+// import  { useState } from 'react';
 import { Crown, Check, ArrowLeft, Shield, Zap, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {  criarCheckoutPro, getPerfilAtual } from '../service/Api';
@@ -6,7 +6,7 @@ import {  criarCheckoutPro, getPerfilAtual } from '../service/Api';
 export default function ProPricing() {
   const navigate = useNavigate();
 
-  const [aguardandoPagamento, setAguardandoPagamento] = useState(false);
+  // const [aguardandoPagamento, setAguardandoPagamento] = useState(false);
 
   const handleSubscribe = async () => {
     const token = localStorage.getItem('@alphascreen:token');
@@ -19,7 +19,7 @@ export default function ProPricing() {
       const checkoutUrl = await criarCheckoutPro();
       // Redireciona para a tela de pagamento do Mercado Pago em uma nova tela (PIX / Cartão)
       window.open(checkoutUrl, '_blank');
-      setAguardandoPagamento(true);
+      // setAguardandoPagamento(true);
       // Inicia a verificação automatica a cada 3 segundos no backend
       const interval = setInterval(async () => {
         try{
