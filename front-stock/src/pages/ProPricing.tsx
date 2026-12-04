@@ -120,7 +120,7 @@ export default function ProPricing() {
               <p className="text-slate-400 text-sm">Todas as ferramentas quantitativas liberadas sem limites.</p>
               
               <div className="text-4xl font-black text-white flex items-baseline gap-1">
-                R$ 29,90 <span className="text-sm font-normal text-slate-400">/mês</span>
+                R$ 24,90 <span className="text-sm font-normal text-slate-400">/mês</span>
               </div>
 
               <ul className="space-y-3 pt-6 border-t border-slate-800/80 text-sm">
