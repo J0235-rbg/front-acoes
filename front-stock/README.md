@@ -52,7 +52,7 @@ As requisições usam `VITE_API_URL` como endereço base. Se a variável não es
 
 ## Modelo de dados apresentado
 
-`StockRanking`, definido em `src/types/Stock.ts`, representa os dados exibidos para cada ação: ticker, empresa, cotação, P/L, P/VP, ROIC, ROE e Dividend Yield. Os dados específicos de estratégia — score/aprovação Buffett, preço justo/margem de Graham, preço teto/aprovação Bazin e posição Greenblatt — são opcionais, pois dependem do retorno da API.
+`StockRanking`, definido em `src/types/Stock.ts`, representa os dados exibidos para cada ação: ticker, empresa, cotação, P/L, P/VP, ROIC, ROE e Dividend Yield. Os dados específicos de estratégia — score/aprovação Buffett, preço justo/margem de Graham, preço teto/aprovação Bazin e posição Greenblatt — são opcionais e somente para os usuarios pro, pois dependem do retorno da API.
 
 ## Configuração e execução
 
